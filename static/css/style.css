@@ -1,0 +1,222 @@
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:#260909;
+    color:white;
+}
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:url("../images/friend.jpg") center/cover no-repeat;
+    filter:blur(11px) brightness(.50) saturate(1.12);
+    transform:scale(1.09);
+    animation:bgMove 7.3s ease-in-out infinite alternate;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 70% 45%, rgba(255,80,165,.22), transparent 35%),
+    rgba(70,5,18,.45);
+}
+
+@keyframes bgMove{
+    from{transform:scale(1.09)}
+    to{transform:scale(1.115)}
+}
+
+.screen{
+    position:relative;
+    z-index:5;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:145px;
+}
+
+.photo-side,.lock-side{
+    width:360px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.polaroid{
+    position:relative;
+    width:300px;
+    background:white;
+    padding:16px 16px 38px;
+    transform:rotate(-4deg);
+    box-shadow:0 22px 45px rgba(0,0,0,.45);
+    animation:cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+    0%,100%{transform:rotate(-4deg) translateY(0)}
+    50%{transform:rotate(-4deg) translateY(-10px)}
+}
+
+.polaroid img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+}
+
+.polaroid p{
+    color:#5b2a22;
+    text-align:center;
+    font-family:cursive;
+    font-size:21px;
+    margin-top:12px;
+    line-height:1.1;
+}
+
+.bow{
+    position:absolute;
+    top:-24px;
+    left:25px;
+    font-size:42px;
+    z-index:3;
+    transform:rotate(-15deg);
+}
+
+.lock-side{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.lock{
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+    margin-bottom:20px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:2px solid rgba(255,180,135,.55);
+    box-shadow:
+        0 0 22px rgba(255,150,90,.75),
+        inset 0 0 25px rgba(255,255,255,.12);
+    animation:lockFloat 2.3s ease-in-out infinite;
+}
+
+@keyframes lockFloat{
+    50%{transform:translateY(-7px);}
+}
+
+.lock-side h2{
+    font-family:Georgia,serif;
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:2px;
+    color:#ffe7d8;
+    margin-bottom:24px;
+    text-shadow:0 0 13px rgba(255,150,130,.9);
+}
+
+.boxes{
+    display:flex;
+    gap:10px;
+    margin-bottom:34px;
+}
+
+.boxes span{
+    width:42px;
+    height:42px;
+    border-radius:7px;
+    background:rgba(255,255,255,.06);
+    border:2px solid #ce112d;
+    box-shadow:
+        0 0 13px #ce112d(255,120,155,.85),
+        inset 0 0 13px rgba(255,255,255,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.boxes span.filled::after{
+    content:"●";
+    font-size:15px;
+    color:#ffdce8;
+    text-shadow:0 0 12px #ff8fae;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,62px);
+    gap:15px 26px;
+}
+
+.keypad button{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,190,205,.45);
+    background:
+        radial-gradient(circle at 32% 24%, rgba(255,255,255,.28), rgba(255,255,255,.07) 48%, rgba(35,8,25,.38));
+    backdrop-filter:blur(18px);
+    color:white;
+    font-size:24px;
+    font-weight:500;
+    cursor:pointer;
+    box-shadow:
+        0 0 16px rgba(255,165,190,.38),
+        inset 0 0 16px rgba(255,255,255,.12);
+    transition:.2s ease;
+}
+
+.keypad button:hover{
+    transform:scale(1.08);
+    box-shadow:
+        0 0 25px #ce112d(255,143,180,.85),
+        inset 0 0 20px rgba(255,255,255,.16);
+}
+
+.keypad button:active{
+    transform:scale(.93);
+}
+
+.keypad button[data-key="heart"]{
+    color:#ce112d;
+    font-size:29px;
+    text-shadow:0 0 14px #ce112d;
+}
+
+.keypad button[data-key="delete"]{
+    color:#ffe1df;
+}
+
+.shake{animation:shake .35s}
+@keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-8px)}
+    50%{transform:translateX(8px)}
+    75%{transform:translateX(-5px)}
+}
+
+.sparkle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#ffd37a;
+    box-shadow:0 0 12px #ffd37a;
+    animation:float 5.3s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(105vh);opacity:0}
+    20%{opacity:1}
+    to{transform:translateY(-10vh) translateX(40px);opacity:0}
+}

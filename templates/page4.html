@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Moments</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/page4.css') }}">
+</head>
+
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/page4-bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<section class="moments-page">
+
+    <h1>Moments Of Our Life ❤❤</h1>
+
+    <div class="cards">
+
+        <a href="/moment1" class="moment-card">
+            <img src="{{ url_for('static', filename='images/photo1.png') }}">
+            <p>The moments when we laughed the hardest.</p>
+        </a>
+
+    <div class="card-wrap">
+        <a href="/moment2" class="moment-card">
+            <img src="{{ url_for('static', filename='images/photo2.png') }}">
+            <p>The moments when we healed each other.</p>
+        </a>
+
+        <a href="/page5" class="special-btn">Next ✨</a>
+    </div>
+
+        <a href="/moment3" class="moment-card">
+            <img src="{{ url_for('static', filename='images/photo3.png') }}">
+            <p>The moments when we enjoyed the most.</p>
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

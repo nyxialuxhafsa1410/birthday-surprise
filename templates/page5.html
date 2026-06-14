@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Picture</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/page5.css') }}">
+</head>
+
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/page5-bg.mp4') }}" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<section class="page5">
+
+    <div class="main-picture-box">
+        <img src="{{ url_for('static', filename='images/letter-main.png') }}" alt="Main Picture">
+    </div>
+
+    <div class="gold-divider">❤</div>
+
+    <div class="photo-list">
+        <img src="{{ url_for('static', filename='images/letter-photo1.jpg') }}">
+        <img src="{{ url_for('static', filename='images/letter-photo2.jpg') }}">
+        <img src="{{ url_for('static', filename='images/letter-photo3.jpg') }}">
+
+        <a href="/page6" class="final-btn">Next❤</a>
+    </div>
+
+</section>
+
+</body>
+</html>

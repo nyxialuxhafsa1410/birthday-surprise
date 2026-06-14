@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div id="sparkles"></div>
+
+<main class="screen">
+    <section class="photo-side">
+        <div class="polaroid">
+            <div class="bow">🎀</div>
+            <img src="{{ url_for('static', filename='images/friend.jpg') }}" alt="Birthday Photo">
+            <p>Happy Birthday!<br>seinor citizen ❤❤</p>
+        </div>
+    </section>
+
+    <section class="lock-side">
+        <div class="lock">🔐</div>
+        <h2>ENTER A PASSCODE</h2>
+
+        <div class="boxes">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="keypad">
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="heart">❤</button>
+            <button data-key="0">0</button>
+            <button data-key="delete">⌫</button>
+        </div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

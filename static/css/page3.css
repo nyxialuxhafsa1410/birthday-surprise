@@ -1,0 +1,107 @@
+*{margin:0;padding:0;box-sizing:border-box}
+
+.bg-image{
+    position:fixed;
+    inset:0;
+
+    background:url("../images/loading-bg.png")
+    center center/cover no-repeat;
+
+    z-index:-2;
+
+    filter:brightness(.50) blur(1px);
+
+    transform:scale(1.05);
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.loader-box{
+    width:560px;
+    text-align:center;
+    padding:40px;
+    border-radius:32px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,.35),
+        inset 0 0 25px rgba(255,255,255,.08),
+        0 0 40px rgba(0,180,255,.35);
+
+    animation:floatCard 2.5s ease-in-out infinite;
+}
+
+h1{
+    font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;
+    font-size:60px;
+    font-weight:400;
+}
+
+p{
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:26px;
+}
+
+.progress{
+    width:100%;
+    height:16px;
+    border-radius:30px;
+    overflow:hidden;
+    background:rgba(255,255,255,.18);
+    box-shadow:inset 0 0 10px rgba(0,0,0,.4);
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00d4ff,
+        #66e6ff,
+        #0099ff
+    );
+
+    box-shadow:
+        0 0 25px #4dd7ff,
+        0 0 40px #4dd7ff;
+
+    animation:loadBar 3.2s ease forwards;
+}
+
+.percent{
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:28px;
+}
+
+@keyframes loadBar{
+    to{width:100%;}
+}
+
+@keyframes floatCard{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}

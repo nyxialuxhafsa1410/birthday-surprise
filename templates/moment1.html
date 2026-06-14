@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Moment 1</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/moment.css') }}">
+</head>
+
+<body>
+
+<video class="back-video" autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/moment-back.mp4') }}" type="video/mp4">
+</video>
+
+<video class="moment-video" autoplay muted playsinline id="momentVideo">
+    <source src="{{ url_for('static', filename='videos/moment1.mp4') }}" type="video/mp4">
+</video>
+
+<div class="dark"></div>
+
+<div class="popup p1">You made me laugh even when I had absolutely no desire to smile.❤️</div>
+<div class="popup p2">You are the only person who brought my smile back.💙</div>
+<div class="popup p3">Because of you, I started taking better care of myself.💛</div>
+<div class="popup p4">You were the one who brought back the weird, unapologetic version of me.💚</div>
+<div class="popup p5">Because of you, I started believing in friendship again.🤍</div>
+<div class="popup p6">Thank you so much for making me laugh through some of my hardest days.🖤🧡</div>
+
+<div class="final-popup" id="finalPopup">
+    <h2>Memories saved forever ❤</h2>
+    <button onclick="window.location.href='/page4'">Back To Moments</button>
+</div>
+
+<script src="{{ url_for('static', filename='js/moment.js') }}"></script>
+</body>
+</html>
